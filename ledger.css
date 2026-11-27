@@ -7,3 +7,109 @@
 .page-turn{background:#153893;border-block:1px solid var(--soft)}.page-turn .wrap{display:flex;justify-content:space-between;gap:1rem}.page-turn a{display:block;font:400 1.55rem var(--serif);text-decoration:none;padding:1.15rem 0}.subhead .intro,.hero .intro{color:var(--gold)}.tile .inner>p{line-height:1.4}.grid>.panel h3 a{overflow-wrap:anywhere}
 .record::before{content:"";height:2.9rem;margin:-1.2rem -1.3rem .1rem;background:var(--engraving) center/cover;border-bottom:1px solid var(--soft)}
 .hero .sculpt{mask-image:radial-gradient(ellipse at 50% 48%,#000 48%,transparent 74%)}
+
+/* The three approved frontispieces share the proportions of an illuminated page. */
+@font-face {
+  font-family: Nunito;
+  src: url(type-rounded.woff) format('woff');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --blue: #08143a;
+  --deep: #07102d;
+  --dark: #040b21;
+  --lit: #152957;
+  --gold: #efd08b;
+  --pale: #f5e8ce;
+  --line: #9d773d;
+  --soft: #685539;
+  --rounded: Nunito, var(--sans);
+  --metal: linear-gradient(175deg,#fff0bc 6%,#f7db98 28%,#cc923d 48%,#ffedb5 58%,#e5b567 78%,#cc984d 96%);
+}
+body { font-weight: 500; }
+.mast { border-bottom: 2px solid var(--line); }
+.brand { font: 700 1.22rem/1.1 var(--rounded); }
+.brand svg { stroke-width: 1.8; }
+.hero, .subhead {
+  background: radial-gradient(ellipse at 76% 45%,#152755 0%,#0a173e 38%,#050e2b 85%);
+  border-bottom: 3px solid var(--line);
+}
+.hero .wrap, .subhead .wrap {
+  display: grid;
+  grid-template-columns: minmax(0,1.4fr) minmax(15rem,.85fr);
+  gap: clamp(2rem,5vw,6rem);
+  align-items: center;
+  padding-block: clamp(2rem,4vw,4.4rem);
+  min-height: 0;
+}
+.subhead { padding-block: 0; }
+.hero-text { width: auto; padding: 0; }
+.hero h1, .subhead h1, .hero h1 span, h2, h3, .stat, .readout {
+  font-family: var(--rounded);
+  font-weight: 720;
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+.hero h1 { font-size: clamp(3rem,6.5vw,6.15rem); }
+.hero h1 span { font-size: 1em; }
+.subhead h1 { font-size: clamp(2.8rem,5.8vw,5.65rem); }
+h2 { font-size: clamp(2rem,4vw,3.7rem); }
+h3 { font-size: clamp(1.35rem,2.15vw,2rem); }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .hero h1, .subhead h1, h2, .hero h1 span {
+    background-image: var(--metal);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 0 #664219);
+  }
+}
+.motif-frame {
+  width: min(100%,26rem);
+  justify-self: end;
+  padding: 4px;
+  border: 1px solid #b5914d;
+  border-radius: 1.35rem;
+  background: linear-gradient(137deg,#94662f,#fff2be 14%,#c18b3d 26%,#79511e 55%,#fff1c4 79%,#b78942);
+  box-shadow: 0 1.25rem 3rem #02061599;
+}
+.motif-image { position: relative; overflow: hidden; border: 2px solid #2a2230; border-radius: 1.04rem; }
+.motif-image img { width: 100%; height: auto; display: block; }
+.hero .intro, .subhead .intro { color: var(--pale); max-width: 49ch; }
+.btn, button, input, select { border-width: 2px; border-radius: .65rem; }
+.btn, button { font-family: var(--rounded); font-weight: 750; }
+.btn.primary { color: #1b1620; background: var(--metal); border-color: #ecc47b; }
+button:hover, .btn:not(.primary):hover, .page-turn { background: #112249; }
+.tile,.panel,.record {
+  border: 2px solid var(--line);
+  border-radius: .85rem;
+  background: linear-gradient(140deg,#122349,#081530);
+}
+.record::before { content: none; }
+.record .name { font: 700 1.45rem/1.2 var(--rounded); }
+.tile:hover, .record:hover, .record:focus-within { border-color: #fae2a5; background: #162953; }
+.atlas .tile img { background: var(--dark); }
+.photo { border: 2px solid var(--line); border-radius: .7rem; }
+.constellation-key { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1.6rem; }
+.constellation-key h2 { font-size: 1rem; width: 100%; letter-spacing: 0; }
+.constellation-key a { font-size: .94rem; padding-block: .2rem; }
+.medallion { position: absolute; width: 33%; height: 26%; border-radius: 50%; }
+.medallion:hover, .medallion:focus-visible { outline: 3px solid #fff2bc; outline-offset: -3px; }
+.medallion span { position: absolute; inset: auto 0 0; font: 700 .84rem/1.15 var(--rounded); color: #fff0c2; text-align: center; background: #071332; padding: .35rem; border-radius: .4rem; opacity: 0; }
+.medallion:is(:hover,:focus-visible) span { opacity: 1; }
+.leonardo { top: 0; left: 0; } .copernicus { top: 0; right: 0; }
+.literature { top: 60%; left: 0; } .philosophy { top: 60%; right: 0; }
+@media (max-width: 740px) {
+  .hero .wrap, .subhead .wrap { display: grid; grid-template-columns: minmax(0,1fr); gap: 0; padding-block: 1.5rem 2rem; }
+  .hero-text { display: contents; }
+  .hero h1, .subhead h1 { font-size: clamp(2.7rem,12vw,4.2rem); margin: .65rem 0 1.05rem; }
+  .hero h1 span { display: inline; }
+  .hero h1 span::before { content: ' '; }
+  .motif-frame { grid-row: 3; width: min(100%,23rem); justify-self: center; margin-bottom: 1.35rem; }
+  .hero .intro, .subhead .intro { max-width: none; }
+  .hero .by { margin-top: .8rem; }
+}
+@media (forced-colors: active) {
+  .hero h1, .subhead h1, .hero h1 span, h2 { color: CanvasText; filter: none; }
+}
