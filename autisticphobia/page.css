@@ -44,3 +44,28 @@
  .goals li{padding-left:2.65rem}
 }
 .edition{scroll-margin-top:12rem}
+.jump-films{margin-right:1.55rem;font-weight:600}
+section.videos{border-top:1px solid var(--line);background:radial-gradient(ellipse at 30% 45%,#102752,transparent 58%),#050f29}
+.cinema{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,37rem);grid-template-areas:'screen heading' 'screen choices';align-items:center;justify-content:center;column-gap:clamp(2rem,6vw,6rem);row-gap:1.35rem}
+.series-head{grid-area:heading;align-self:end}
+.series-head p{margin:.65rem 0 0;line-height:1.45}
+.screen{grid-area:screen;width:min(100%,44svh);justify-self:center;text-align:center}
+.screen video{display:block;width:100%;height:auto;aspect-ratio:512/910;object-fit:contain;background:#000;border:2px solid var(--gold);border-radius:1rem;box-shadow:0 12px 40px #01081799}
+.screen figcaption{margin-top:.8rem;font-size:.95rem}
+.screen a{padding:.5rem 0}
+.episodes{grid-area:choices;align-self:start;list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.episodes a{display:grid;grid-template-columns:2.9rem 1fr auto 1.8rem;align-items:center;gap:1rem;border:1px solid var(--soft);border-radius:.7rem;padding:.38rem 1.1rem .38rem .45rem;text-decoration:none;background:#0a1938}
+.episodes img{width:100%;height:3.55rem;object-fit:cover;border-radius:.36rem}
+.episodes strong,.episodes small{display:block;font:700 1.13rem/1.2 var(--rounded);color:var(--pale)}
+.episodes small{font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.27rem;color:var(--gold)}
+.episodes time{font:500 1rem var(--sans);font-variant-numeric:tabular-nums}
+.episodes a[aria-current],.episodes a:hover{background:#172d56;border-color:var(--gold)}
+.episodes [aria-current] svg{color:#08142f;background:var(--gold);border-radius:50%}
+@media(max-width:850px){
+ .cinema{grid-template-columns:minmax(0,36rem);grid-template-areas:'heading' 'screen' 'choices'}
+ .screen{width:min(100%,22rem,41svh)}
+ .episodes a{gap:.65rem;padding-right:.7rem;grid-template-columns:2.55rem 1fr auto 1.5rem}
+ .episodes strong{font-size:1rem}
+ .episodes time{font-size:.9rem}
+}
+@media(max-height:500px) and (orientation:landscape){.screen{width:min(100%,18rem)}}
